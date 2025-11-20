@@ -1,0 +1,2817 @@
+{
+  "/Users/agustinpanero/Desktop/DeepDev/US-MEDIA/backend/serverless.yml": {
+    "versionFramework": "4.23.0",
+    "servicePath": "/Users/agustinpanero/Desktop/DeepDev/US-MEDIA/backend/serverless.yml",
+    "serviceConfigFileName": "serverless.yml",
+    "service": {
+      "service": "campaign-manager-pro",
+      "frameworkVersion": "4",
+      "provider": {
+        "name": "aws",
+        "runtime": "nodejs20.x",
+        "region": "sa-east-1",
+        "stage": "dev",
+        "environment": {
+          "CAMPAIGNS_TABLE": "CampaignsTable"
+        },
+        "httpApi": {
+          "cors": {
+            "allowOrigins": [
+              "http://localhost:5173",
+              "*"
+            ],
+            "allowMethods": [
+              "GET",
+              "POST",
+              "PUT",
+              "DELETE",
+              "OPTIONS"
+            ],
+            "allowHeaders": [
+              "Content-Type",
+              "Authorization"
+            ]
+          }
+        },
+        "iam": {
+          "role": {
+            "statements": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "dynamodb:PutItem",
+                  "dynamodb:GetItem",
+                  "dynamodb:UpdateItem",
+                  "dynamodb:DeleteItem",
+                  "dynamodb:Scan"
+                ],
+                "Resource": "arn:aws:dynamodb:sa-east-1:*:table/CampaignsTable"
+              }
+            ]
+          }
+        },
+        "versionFunctions": true,
+        "compiledCloudFormationTemplate": {
+          "AWSTemplateFormatVersion": "2010-09-09",
+          "Description": "The AWS CloudFormation template for this Serverless application",
+          "Resources": {
+            "CreateCampaignLogGroup": {
+              "Type": "AWS::Logs::LogGroup",
+              "Properties": {
+                "LogGroupName": "/aws/lambda/campaign-manager-pro-dev-createCampaign"
+              }
+            },
+            "ListCampaignsLogGroup": {
+              "Type": "AWS::Logs::LogGroup",
+              "Properties": {
+                "LogGroupName": "/aws/lambda/campaign-manager-pro-dev-listCampaigns"
+              }
+            },
+            "GetCampaignLogGroup": {
+              "Type": "AWS::Logs::LogGroup",
+              "Properties": {
+                "LogGroupName": "/aws/lambda/campaign-manager-pro-dev-getCampaign"
+              }
+            },
+            "UpdateCampaignLogGroup": {
+              "Type": "AWS::Logs::LogGroup",
+              "Properties": {
+                "LogGroupName": "/aws/lambda/campaign-manager-pro-dev-updateCampaign"
+              }
+            },
+            "DeleteCampaignLogGroup": {
+              "Type": "AWS::Logs::LogGroup",
+              "Properties": {
+                "LogGroupName": "/aws/lambda/campaign-manager-pro-dev-deleteCampaign"
+              }
+            },
+            "IamRoleLambdaExecution": {
+              "Type": "AWS::IAM::Role",
+              "Properties": {
+                "AssumeRolePolicyDocument": {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Principal": {
+                        "Service": [
+                          "lambda.amazonaws.com"
+                        ]
+                      },
+                      "Action": [
+                        "sts:AssumeRole"
+                      ]
+                    }
+                  ]
+                },
+                "Policies": [
+                  {
+                    "PolicyName": {
+                      "Fn::Join": [
+                        "-",
+                        [
+                          "campaign-manager-pro",
+                          "dev",
+                          "lambda"
+                        ]
+                      ]
+                    },
+                    "PolicyDocument": {
+                      "Version": "2012-10-17",
+                      "Statement": [
+                        {
+                          "Effect": "Allow",
+                          "Action": [
+                            "logs:CreateLogStream",
+                            "logs:CreateLogGroup",
+                            "logs:TagResource"
+                          ],
+                          "Resource": [
+                            {
+                              "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/campaign-manager-pro-dev*:*"
+                            }
+                          ]
+                        },
+                        {
+                          "Effect": "Allow",
+                          "Action": [
+                            "logs:PutLogEvents"
+                          ],
+                          "Resource": [
+                            {
+                              "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/campaign-manager-pro-dev*:*:*"
+                            }
+                          ]
+                        },
+                        {
+                          "Effect": "Allow",
+                          "Action": [
+                            "dynamodb:PutItem",
+                            "dynamodb:GetItem",
+                            "dynamodb:UpdateItem",
+                            "dynamodb:DeleteItem",
+                            "dynamodb:Scan"
+                          ],
+                          "Resource": "arn:aws:dynamodb:sa-east-1:*:table/CampaignsTable"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "Path": "/",
+                "RoleName": {
+                  "Fn::Join": [
+                    "-",
+                    [
+                      "campaign-manager-pro",
+                      "dev",
+                      {
+                        "Ref": "AWS::Region"
+                      },
+                      "lambdaRole"
+                    ]
+                  ]
+                }
+              }
+            },
+            "CreateCampaignLambdaFunction": {
+              "Type": "AWS::Lambda::Function",
+              "Properties": {
+                "Code": {
+                  "S3Bucket": "serverless-framework-deployments-sa-east-1-45d454b9-bc24",
+                  "S3Key": "serverless/campaign-manager-pro/dev/1763579240434-2025-11-19T19:07:20.434Z/campaign-manager-pro.zip"
+                },
+                "Handler": "src/handlers/campaigns.createCampaign",
+                "Runtime": "nodejs20.x",
+                "FunctionName": "campaign-manager-pro-dev-createCampaign",
+                "MemorySize": 1024,
+                "Timeout": 6,
+                "Environment": {
+                  "Variables": {
+                    "CAMPAIGNS_TABLE": "CampaignsTable"
+                  }
+                },
+                "Role": {
+                  "Fn::GetAtt": [
+                    "IamRoleLambdaExecution",
+                    "Arn"
+                  ]
+                }
+              },
+              "DependsOn": [
+                "CreateCampaignLogGroup"
+              ]
+            },
+            "ListCampaignsLambdaFunction": {
+              "Type": "AWS::Lambda::Function",
+              "Properties": {
+                "Code": {
+                  "S3Bucket": "serverless-framework-deployments-sa-east-1-45d454b9-bc24",
+                  "S3Key": "serverless/campaign-manager-pro/dev/1763579240434-2025-11-19T19:07:20.434Z/campaign-manager-pro.zip"
+                },
+                "Handler": "src/handlers/campaigns.listCampaigns",
+                "Runtime": "nodejs20.x",
+                "FunctionName": "campaign-manager-pro-dev-listCampaigns",
+                "MemorySize": 1024,
+                "Timeout": 6,
+                "Environment": {
+                  "Variables": {
+                    "CAMPAIGNS_TABLE": "CampaignsTable"
+                  }
+                },
+                "Role": {
+                  "Fn::GetAtt": [
+                    "IamRoleLambdaExecution",
+                    "Arn"
+                  ]
+                }
+              },
+              "DependsOn": [
+                "ListCampaignsLogGroup"
+              ]
+            },
+            "GetCampaignLambdaFunction": {
+              "Type": "AWS::Lambda::Function",
+              "Properties": {
+                "Code": {
+                  "S3Bucket": "serverless-framework-deployments-sa-east-1-45d454b9-bc24",
+                  "S3Key": "serverless/campaign-manager-pro/dev/1763579240434-2025-11-19T19:07:20.434Z/campaign-manager-pro.zip"
+                },
+                "Handler": "src/handlers/campaigns.getCampaign",
+                "Runtime": "nodejs20.x",
+                "FunctionName": "campaign-manager-pro-dev-getCampaign",
+                "MemorySize": 1024,
+                "Timeout": 6,
+                "Environment": {
+                  "Variables": {
+                    "CAMPAIGNS_TABLE": "CampaignsTable"
+                  }
+                },
+                "Role": {
+                  "Fn::GetAtt": [
+                    "IamRoleLambdaExecution",
+                    "Arn"
+                  ]
+                }
+              },
+              "DependsOn": [
+                "GetCampaignLogGroup"
+              ]
+            },
+            "UpdateCampaignLambdaFunction": {
+              "Type": "AWS::Lambda::Function",
+              "Properties": {
+                "Code": {
+                  "S3Bucket": "serverless-framework-deployments-sa-east-1-45d454b9-bc24",
+                  "S3Key": "serverless/campaign-manager-pro/dev/1763579240434-2025-11-19T19:07:20.434Z/campaign-manager-pro.zip"
+                },
+                "Handler": "src/handlers/campaigns.updateCampaign",
+                "Runtime": "nodejs20.x",
+                "FunctionName": "campaign-manager-pro-dev-updateCampaign",
+                "MemorySize": 1024,
+                "Timeout": 6,
+                "Environment": {
+                  "Variables": {
+                    "CAMPAIGNS_TABLE": "CampaignsTable"
+                  }
+                },
+                "Role": {
+                  "Fn::GetAtt": [
+                    "IamRoleLambdaExecution",
+                    "Arn"
+                  ]
+                }
+              },
+              "DependsOn": [
+                "UpdateCampaignLogGroup"
+              ]
+            },
+            "DeleteCampaignLambdaFunction": {
+              "Type": "AWS::Lambda::Function",
+              "Properties": {
+                "Code": {
+                  "S3Bucket": "serverless-framework-deployments-sa-east-1-45d454b9-bc24",
+                  "S3Key": "serverless/campaign-manager-pro/dev/1763579240434-2025-11-19T19:07:20.434Z/campaign-manager-pro.zip"
+                },
+                "Handler": "src/handlers/campaigns.deleteCampaign",
+                "Runtime": "nodejs20.x",
+                "FunctionName": "campaign-manager-pro-dev-deleteCampaign",
+                "MemorySize": 1024,
+                "Timeout": 6,
+                "Environment": {
+                  "Variables": {
+                    "CAMPAIGNS_TABLE": "CampaignsTable"
+                  }
+                },
+                "Role": {
+                  "Fn::GetAtt": [
+                    "IamRoleLambdaExecution",
+                    "Arn"
+                  ]
+                }
+              },
+              "DependsOn": [
+                "DeleteCampaignLogGroup"
+              ]
+            },
+            "CreateCampaignLambdaVersionvLw4Q5hwQMa881VlED131hgl2CZtRvRSw0Mpw8EK4": {
+              "Type": "AWS::Lambda::Version",
+              "DeletionPolicy": "Retain",
+              "Properties": {
+                "FunctionName": {
+                  "Ref": "CreateCampaignLambdaFunction"
+                },
+                "CodeSha256": "opib9XUCioJ1h6JluTM+62v5M/hwdlN2uoVWgUqimpc="
+              }
+            },
+            "ListCampaignsLambdaVersionLhBP1oTShzHmsaKgwh1GpxaR5e2cOnbueo2OhUtuAUQ": {
+              "Type": "AWS::Lambda::Version",
+              "DeletionPolicy": "Retain",
+              "Properties": {
+                "FunctionName": {
+                  "Ref": "ListCampaignsLambdaFunction"
+                },
+                "CodeSha256": "opib9XUCioJ1h6JluTM+62v5M/hwdlN2uoVWgUqimpc="
+              }
+            },
+            "GetCampaignLambdaVersion4baJbyl1wX2rvuk6IEEzaPmVwhJzGUi5lguzMh01WMU": {
+              "Type": "AWS::Lambda::Version",
+              "DeletionPolicy": "Retain",
+              "Properties": {
+                "FunctionName": {
+                  "Ref": "GetCampaignLambdaFunction"
+                },
+                "CodeSha256": "opib9XUCioJ1h6JluTM+62v5M/hwdlN2uoVWgUqimpc="
+              }
+            },
+            "UpdateCampaignLambdaVersionUUM7wjlOxrfvPfiRY2JwXOcMCs1cXJK0tOpbI4B4rw": {
+              "Type": "AWS::Lambda::Version",
+              "DeletionPolicy": "Retain",
+              "Properties": {
+                "FunctionName": {
+                  "Ref": "UpdateCampaignLambdaFunction"
+                },
+                "CodeSha256": "opib9XUCioJ1h6JluTM+62v5M/hwdlN2uoVWgUqimpc="
+              }
+            },
+            "DeleteCampaignLambdaVersionRaHhjHXiyaKfHU2dCu4cvElin9LuoaIx7IH0DSnTY": {
+              "Type": "AWS::Lambda::Version",
+              "DeletionPolicy": "Retain",
+              "Properties": {
+                "FunctionName": {
+                  "Ref": "DeleteCampaignLambdaFunction"
+                },
+                "CodeSha256": "opib9XUCioJ1h6JluTM+62v5M/hwdlN2uoVWgUqimpc="
+              }
+            },
+            "HttpApi": {
+              "Type": "AWS::ApiGatewayV2::Api",
+              "Properties": {
+                "Name": "dev-campaign-manager-pro",
+                "ProtocolType": "HTTP",
+                "CorsConfiguration": {
+                  "AllowCredentials": "<REDACTED>",
+                  "AllowHeaders": [
+                    "Content-Type",
+                    "X-Amz-Date",
+                    "Authorization",
+                    "X-Api-Key",
+                    "X-Amz-Security-Token",
+                    "X-Amz-User-Agent",
+                    "X-Amzn-Trace-Id"
+                  ],
+                  "AllowMethods": [
+                    "OPTIONS",
+                    "POST",
+                    "GET",
+                    "PUT",
+                    "DELETE"
+                  ],
+                  "AllowOrigins": [
+                    "*"
+                  ]
+                }
+              }
+            },
+            "HttpApiStage": {
+              "Type": "AWS::ApiGatewayV2::Stage",
+              "Properties": {
+                "ApiId": {
+                  "Ref": "HttpApi"
+                },
+                "StageName": "$default",
+                "AutoDeploy": true,
+                "DefaultRouteSettings": {
+                  "DetailedMetricsEnabled": false
+                }
+              }
+            },
+            "CreateCampaignLambdaPermissionHttpApi": {
+              "Type": "AWS::Lambda::Permission",
+              "Properties": {
+                "FunctionName": {
+                  "Fn::GetAtt": [
+                    "CreateCampaignLambdaFunction",
+                    "Arn"
+                  ]
+                },
+                "Action": "lambda:InvokeFunction",
+                "Principal": "apigateway.amazonaws.com",
+                "SourceArn": {
+                  "Fn::Join": [
+                    "",
+                    [
+                      "arn:",
+                      {
+                        "Ref": "AWS::Partition"
+                      },
+                      ":execute-api:",
+                      {
+                        "Ref": "AWS::Region"
+                      },
+                      ":",
+                      {
+                        "Ref": "AWS::AccountId"
+                      },
+                      ":",
+                      {
+                        "Ref": "HttpApi"
+                      },
+                      "/*"
+                    ]
+                  ]
+                }
+              }
+            },
+            "HttpApiIntegrationCreateCampaign": {
+              "Type": "AWS::ApiGatewayV2::Integration",
+              "Properties": {
+                "ApiId": {
+                  "Ref": "HttpApi"
+                },
+                "IntegrationType": "AWS_PROXY",
+                "IntegrationUri": {
+                  "Fn::GetAtt": [
+                    "CreateCampaignLambdaFunction",
+                    "Arn"
+                  ]
+                },
+                "PayloadFormatVersion": "2.0",
+                "TimeoutInMillis": 30000
+              }
+            },
+            "HttpApiRoutePostCampaigns": {
+              "Type": "AWS::ApiGatewayV2::Route",
+              "Properties": {
+                "ApiId": {
+                  "Ref": "HttpApi"
+                },
+                "RouteKey": "POST /campaigns",
+                "Target": {
+                  "Fn::Join": [
+                    "/",
+                    [
+                      "integrations",
+                      {
+                        "Ref": "HttpApiIntegrationCreateCampaign"
+                      }
+                    ]
+                  ]
+                }
+              },
+              "DependsOn": "HttpApiIntegrationCreateCampaign"
+            },
+            "ListCampaignsLambdaPermissionHttpApi": {
+              "Type": "AWS::Lambda::Permission",
+              "Properties": {
+                "FunctionName": {
+                  "Fn::GetAtt": [
+                    "ListCampaignsLambdaFunction",
+                    "Arn"
+                  ]
+                },
+                "Action": "lambda:InvokeFunction",
+                "Principal": "apigateway.amazonaws.com",
+                "SourceArn": {
+                  "Fn::Join": [
+                    "",
+                    [
+                      "arn:",
+                      {
+                        "Ref": "AWS::Partition"
+                      },
+                      ":execute-api:",
+                      {
+                        "Ref": "AWS::Region"
+                      },
+                      ":",
+                      {
+                        "Ref": "AWS::AccountId"
+                      },
+                      ":",
+                      {
+                        "Ref": "HttpApi"
+                      },
+                      "/*"
+                    ]
+                  ]
+                }
+              }
+            },
+            "HttpApiIntegrationListCampaigns": {
+              "Type": "AWS::ApiGatewayV2::Integration",
+              "Properties": {
+                "ApiId": {
+                  "Ref": "HttpApi"
+                },
+                "IntegrationType": "AWS_PROXY",
+                "IntegrationUri": {
+                  "Fn::GetAtt": [
+                    "ListCampaignsLambdaFunction",
+                    "Arn"
+                  ]
+                },
+                "PayloadFormatVersion": "2.0",
+                "TimeoutInMillis": 30000
+              }
+            },
+            "HttpApiRouteGetCampaigns": {
+              "Type": "AWS::ApiGatewayV2::Route",
+              "Properties": {
+                "ApiId": {
+                  "Ref": "HttpApi"
+                },
+                "RouteKey": "GET /campaigns",
+                "Target": {
+                  "Fn::Join": [
+                    "/",
+                    [
+                      "integrations",
+                      {
+                        "Ref": "HttpApiIntegrationListCampaigns"
+                      }
+                    ]
+                  ]
+                }
+              },
+              "DependsOn": "HttpApiIntegrationListCampaigns"
+            },
+            "GetCampaignLambdaPermissionHttpApi": {
+              "Type": "AWS::Lambda::Permission",
+              "Properties": {
+                "FunctionName": {
+                  "Fn::GetAtt": [
+                    "GetCampaignLambdaFunction",
+                    "Arn"
+                  ]
+                },
+                "Action": "lambda:InvokeFunction",
+                "Principal": "apigateway.amazonaws.com",
+                "SourceArn": {
+                  "Fn::Join": [
+                    "",
+                    [
+                      "arn:",
+                      {
+                        "Ref": "AWS::Partition"
+                      },
+                      ":execute-api:",
+                      {
+                        "Ref": "AWS::Region"
+                      },
+                      ":",
+                      {
+                        "Ref": "AWS::AccountId"
+                      },
+                      ":",
+                      {
+                        "Ref": "HttpApi"
+                      },
+                      "/*"
+                    ]
+                  ]
+                }
+              }
+            },
+            "HttpApiIntegrationGetCampaign": {
+              "Type": "AWS::ApiGatewayV2::Integration",
+              "Properties": {
+                "ApiId": {
+                  "Ref": "HttpApi"
+                },
+                "IntegrationType": "AWS_PROXY",
+                "IntegrationUri": {
+                  "Fn::GetAtt": [
+                    "GetCampaignLambdaFunction",
+                    "Arn"
+                  ]
+                },
+                "PayloadFormatVersion": "2.0",
+                "TimeoutInMillis": 30000
+              }
+            },
+            "HttpApiRouteGetCampaignsIdVar": {
+              "Type": "AWS::ApiGatewayV2::Route",
+              "Properties": {
+                "ApiId": {
+                  "Ref": "HttpApi"
+                },
+                "RouteKey": "GET /campaigns/{id}",
+                "Target": {
+                  "Fn::Join": [
+                    "/",
+                    [
+                      "integrations",
+                      {
+                        "Ref": "HttpApiIntegrationGetCampaign"
+                      }
+                    ]
+                  ]
+                }
+              },
+              "DependsOn": "HttpApiIntegrationGetCampaign"
+            },
+            "UpdateCampaignLambdaPermissionHttpApi": {
+              "Type": "AWS::Lambda::Permission",
+              "Properties": {
+                "FunctionName": {
+                  "Fn::GetAtt": [
+                    "UpdateCampaignLambdaFunction",
+                    "Arn"
+                  ]
+                },
+                "Action": "lambda:InvokeFunction",
+                "Principal": "apigateway.amazonaws.com",
+                "SourceArn": {
+                  "Fn::Join": [
+                    "",
+                    [
+                      "arn:",
+                      {
+                        "Ref": "AWS::Partition"
+                      },
+                      ":execute-api:",
+                      {
+                        "Ref": "AWS::Region"
+                      },
+                      ":",
+                      {
+                        "Ref": "AWS::AccountId"
+                      },
+                      ":",
+                      {
+                        "Ref": "HttpApi"
+                      },
+                      "/*"
+                    ]
+                  ]
+                }
+              }
+            },
+            "HttpApiIntegrationUpdateCampaign": {
+              "Type": "AWS::ApiGatewayV2::Integration",
+              "Properties": {
+                "ApiId": {
+                  "Ref": "HttpApi"
+                },
+                "IntegrationType": "AWS_PROXY",
+                "IntegrationUri": {
+                  "Fn::GetAtt": [
+                    "UpdateCampaignLambdaFunction",
+                    "Arn"
+                  ]
+                },
+                "PayloadFormatVersion": "2.0",
+                "TimeoutInMillis": 30000
+              }
+            },
+            "HttpApiRoutePutCampaignsIdVar": {
+              "Type": "AWS::ApiGatewayV2::Route",
+              "Properties": {
+                "ApiId": {
+                  "Ref": "HttpApi"
+                },
+                "RouteKey": "PUT /campaigns/{id}",
+                "Target": {
+                  "Fn::Join": [
+                    "/",
+                    [
+                      "integrations",
+                      {
+                        "Ref": "HttpApiIntegrationUpdateCampaign"
+                      }
+                    ]
+                  ]
+                }
+              },
+              "DependsOn": "HttpApiIntegrationUpdateCampaign"
+            },
+            "DeleteCampaignLambdaPermissionHttpApi": {
+              "Type": "AWS::Lambda::Permission",
+              "Properties": {
+                "FunctionName": {
+                  "Fn::GetAtt": [
+                    "DeleteCampaignLambdaFunction",
+                    "Arn"
+                  ]
+                },
+                "Action": "lambda:InvokeFunction",
+                "Principal": "apigateway.amazonaws.com",
+                "SourceArn": {
+                  "Fn::Join": [
+                    "",
+                    [
+                      "arn:",
+                      {
+                        "Ref": "AWS::Partition"
+                      },
+                      ":execute-api:",
+                      {
+                        "Ref": "AWS::Region"
+                      },
+                      ":",
+                      {
+                        "Ref": "AWS::AccountId"
+                      },
+                      ":",
+                      {
+                        "Ref": "HttpApi"
+                      },
+                      "/*"
+                    ]
+                  ]
+                }
+              }
+            },
+            "HttpApiIntegrationDeleteCampaign": {
+              "Type": "AWS::ApiGatewayV2::Integration",
+              "Properties": {
+                "ApiId": {
+                  "Ref": "HttpApi"
+                },
+                "IntegrationType": "AWS_PROXY",
+                "IntegrationUri": {
+                  "Fn::GetAtt": [
+                    "DeleteCampaignLambdaFunction",
+                    "Arn"
+                  ]
+                },
+                "PayloadFormatVersion": "2.0",
+                "TimeoutInMillis": 30000
+              }
+            },
+            "HttpApiRouteDeleteCampaignsIdVar": {
+              "Type": "AWS::ApiGatewayV2::Route",
+              "Properties": {
+                "ApiId": {
+                  "Ref": "HttpApi"
+                },
+                "RouteKey": "DELETE /campaigns/{id}",
+                "Target": {
+                  "Fn::Join": [
+                    "/",
+                    [
+                      "integrations",
+                      {
+                        "Ref": "HttpApiIntegrationDeleteCampaign"
+                      }
+                    ]
+                  ]
+                }
+              },
+              "DependsOn": "HttpApiIntegrationDeleteCampaign"
+            },
+            "CampaignsTable": {
+              "Type": "AWS::DynamoDB::Table",
+              "Properties": {
+                "TableName": "CampaignsTable",
+                "BillingMode": "PAY_PER_REQUEST",
+                "AttributeDefinitions": [
+                  {
+                    "AttributeName": "campaignId",
+                    "AttributeType": "S"
+                  }
+                ],
+                "KeySchema": [
+                  {
+                    "AttributeName": "campaignId",
+                    "KeyType": "HASH"
+                  }
+                ]
+              }
+            }
+          },
+          "Outputs": {
+            "ServerlessDeploymentBucketName": {
+              "Value": "serverless-framework-deployments-sa-east-1-45d454b9-bc24",
+              "Export": {
+                "Name": "sls-campaign-manager-pro-dev-ServerlessDeploymentBucketName"
+              }
+            },
+            "CreateCampaignLambdaFunctionQualifiedArn": {
+              "Description": "Current Lambda function version",
+              "Value": {
+                "Ref": "CreateCampaignLambdaVersionvLw4Q5hwQMa881VlED131hgl2CZtRvRSw0Mpw8EK4"
+              },
+              "Export": {
+                "Name": "sls-campaign-manager-pro-dev-CreateCampaignLambdaFunctionQualifiedArn"
+              }
+            },
+            "ListCampaignsLambdaFunctionQualifiedArn": {
+              "Description": "Current Lambda function version",
+              "Value": {
+                "Ref": "ListCampaignsLambdaVersionLhBP1oTShzHmsaKgwh1GpxaR5e2cOnbueo2OhUtuAUQ"
+              },
+              "Export": {
+                "Name": "sls-campaign-manager-pro-dev-ListCampaignsLambdaFunctionQualifiedArn"
+              }
+            },
+            "GetCampaignLambdaFunctionQualifiedArn": {
+              "Description": "Current Lambda function version",
+              "Value": {
+                "Ref": "GetCampaignLambdaVersion4baJbyl1wX2rvuk6IEEzaPmVwhJzGUi5lguzMh01WMU"
+              },
+              "Export": {
+                "Name": "sls-campaign-manager-pro-dev-GetCampaignLambdaFunctionQualifiedArn"
+              }
+            },
+            "UpdateCampaignLambdaFunctionQualifiedArn": {
+              "Description": "Current Lambda function version",
+              "Value": {
+                "Ref": "UpdateCampaignLambdaVersionUUM7wjlOxrfvPfiRY2JwXOcMCs1cXJK0tOpbI4B4rw"
+              },
+              "Export": {
+                "Name": "sls-campaign-manager-pro-dev-UpdateCampaignLambdaFunctionQualifiedArn"
+              }
+            },
+            "DeleteCampaignLambdaFunctionQualifiedArn": {
+              "Description": "Current Lambda function version",
+              "Value": {
+                "Ref": "DeleteCampaignLambdaVersionRaHhjHXiyaKfHU2dCu4cvElin9LuoaIx7IH0DSnTY"
+              },
+              "Export": {
+                "Name": "sls-campaign-manager-pro-dev-DeleteCampaignLambdaFunctionQualifiedArn"
+              }
+            },
+            "HttpApiId": {
+              "Description": "Id of the HTTP API",
+              "Value": {
+                "Ref": "HttpApi"
+              },
+              "Export": {
+                "Name": "sls-campaign-manager-pro-dev-HttpApiId"
+              }
+            },
+            "HttpApiUrl": {
+              "Description": "URL of the HTTP API",
+              "Value": {
+                "Fn::Join": [
+                  "",
+                  [
+                    "https://",
+                    {
+                      "Ref": "HttpApi"
+                    },
+                    ".execute-api.",
+                    {
+                      "Ref": "AWS::Region"
+                    },
+                    ".",
+                    {
+                      "Ref": "AWS::URLSuffix"
+                    }
+                  ]
+                ]
+              },
+              "Export": {
+                "Name": "sls-campaign-manager-pro-dev-HttpApiUrl"
+              }
+            }
+          }
+        },
+        "vpc": {}
+      },
+      "functions": {
+        "createCampaign": {
+          "handler": "src/handlers/campaigns.createCampaign",
+          "events": [
+            {
+              "httpApi": {
+                "method": "POST",
+                "path": "/campaigns"
+              },
+              "resolvedMethod": "POST",
+              "resolvedPath": "/campaigns"
+            }
+          ],
+          "name": "campaign-manager-pro-dev-createCampaign",
+          "package": {},
+          "memory": 1024,
+          "timeout": 6,
+          "runtime": "nodejs20.x",
+          "vpc": {},
+          "versionLogicalId": "CreateCampaignLambdaVersionvLw4Q5hwQMa881VlED131hgl2CZtRvRSw0Mpw8EK4"
+        },
+        "listCampaigns": {
+          "handler": "src/handlers/campaigns.listCampaigns",
+          "events": [
+            {
+              "httpApi": {
+                "method": "GET",
+                "path": "/campaigns"
+              },
+              "resolvedMethod": "GET",
+              "resolvedPath": "/campaigns"
+            }
+          ],
+          "name": "campaign-manager-pro-dev-listCampaigns",
+          "package": {},
+          "memory": 1024,
+          "timeout": 6,
+          "runtime": "nodejs20.x",
+          "vpc": {},
+          "versionLogicalId": "ListCampaignsLambdaVersionLhBP1oTShzHmsaKgwh1GpxaR5e2cOnbueo2OhUtuAUQ"
+        },
+        "getCampaign": {
+          "handler": "src/handlers/campaigns.getCampaign",
+          "events": [
+            {
+              "httpApi": {
+                "method": "GET",
+                "path": "/campaigns/{id}"
+              },
+              "resolvedMethod": "GET",
+              "resolvedPath": "/campaigns/{id}"
+            }
+          ],
+          "name": "campaign-manager-pro-dev-getCampaign",
+          "package": {},
+          "memory": 1024,
+          "timeout": 6,
+          "runtime": "nodejs20.x",
+          "vpc": {},
+          "versionLogicalId": "GetCampaignLambdaVersion4baJbyl1wX2rvuk6IEEzaPmVwhJzGUi5lguzMh01WMU"
+        },
+        "updateCampaign": {
+          "handler": "src/handlers/campaigns.updateCampaign",
+          "events": [
+            {
+              "httpApi": {
+                "method": "PUT",
+                "path": "/campaigns/{id}"
+              },
+              "resolvedMethod": "PUT",
+              "resolvedPath": "/campaigns/{id}"
+            }
+          ],
+          "name": "campaign-manager-pro-dev-updateCampaign",
+          "package": {},
+          "memory": 1024,
+          "timeout": 6,
+          "runtime": "nodejs20.x",
+          "vpc": {},
+          "versionLogicalId": "UpdateCampaignLambdaVersionUUM7wjlOxrfvPfiRY2JwXOcMCs1cXJK0tOpbI4B4rw"
+        },
+        "deleteCampaign": {
+          "handler": "src/handlers/campaigns.deleteCampaign",
+          "events": [
+            {
+              "httpApi": {
+                "method": "DELETE",
+                "path": "/campaigns/{id}"
+              },
+              "resolvedMethod": "DELETE",
+              "resolvedPath": "/campaigns/{id}"
+            }
+          ],
+          "name": "campaign-manager-pro-dev-deleteCampaign",
+          "package": {},
+          "memory": 1024,
+          "timeout": 6,
+          "runtime": "nodejs20.x",
+          "vpc": {},
+          "versionLogicalId": "DeleteCampaignLambdaVersionRaHhjHXiyaKfHU2dCu4cvElin9LuoaIx7IH0DSnTY"
+        }
+      },
+      "resources": {
+        "Resources": {
+          "CampaignsTable": {
+            "Type": "AWS::DynamoDB::Table",
+            "Properties": {
+              "TableName": "CampaignsTable",
+              "BillingMode": "PAY_PER_REQUEST",
+              "AttributeDefinitions": [
+                {
+                  "AttributeName": "campaignId",
+                  "AttributeType": "S"
+                }
+              ],
+              "KeySchema": [
+                {
+                  "AttributeName": "campaignId",
+                  "KeyType": "HASH"
+                }
+              ]
+            }
+          }
+        },
+        "Outputs": {}
+      }
+    },
+    "provider": {
+      "name": "aws",
+      "runtime": "nodejs20.x",
+      "region": "sa-east-1",
+      "stage": "dev",
+      "environment": {
+        "CAMPAIGNS_TABLE": "CampaignsTable"
+      },
+      "httpApi": {
+        "cors": {
+          "allowOrigins": [
+            "http://localhost:5173",
+            "*"
+          ],
+          "allowMethods": [
+            "GET",
+            "POST",
+            "PUT",
+            "DELETE",
+            "OPTIONS"
+          ],
+          "allowHeaders": [
+            "Content-Type",
+            "Authorization"
+          ]
+        }
+      },
+      "iam": {
+        "role": {
+          "statements": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "dynamodb:PutItem",
+                "dynamodb:GetItem",
+                "dynamodb:UpdateItem",
+                "dynamodb:DeleteItem",
+                "dynamodb:Scan"
+              ],
+              "Resource": "arn:aws:dynamodb:sa-east-1:*:table/CampaignsTable"
+            }
+          ]
+        }
+      },
+      "versionFunctions": true,
+      "compiledCloudFormationTemplate": {
+        "AWSTemplateFormatVersion": "2010-09-09",
+        "Description": "The AWS CloudFormation template for this Serverless application",
+        "Resources": {
+          "CreateCampaignLogGroup": {
+            "Type": "AWS::Logs::LogGroup",
+            "Properties": {
+              "LogGroupName": "/aws/lambda/campaign-manager-pro-dev-createCampaign"
+            }
+          },
+          "ListCampaignsLogGroup": {
+            "Type": "AWS::Logs::LogGroup",
+            "Properties": {
+              "LogGroupName": "/aws/lambda/campaign-manager-pro-dev-listCampaigns"
+            }
+          },
+          "GetCampaignLogGroup": {
+            "Type": "AWS::Logs::LogGroup",
+            "Properties": {
+              "LogGroupName": "/aws/lambda/campaign-manager-pro-dev-getCampaign"
+            }
+          },
+          "UpdateCampaignLogGroup": {
+            "Type": "AWS::Logs::LogGroup",
+            "Properties": {
+              "LogGroupName": "/aws/lambda/campaign-manager-pro-dev-updateCampaign"
+            }
+          },
+          "DeleteCampaignLogGroup": {
+            "Type": "AWS::Logs::LogGroup",
+            "Properties": {
+              "LogGroupName": "/aws/lambda/campaign-manager-pro-dev-deleteCampaign"
+            }
+          },
+          "IamRoleLambdaExecution": {
+            "Type": "AWS::IAM::Role",
+            "Properties": {
+              "AssumeRolePolicyDocument": {
+                "Version": "2012-10-17",
+                "Statement": [
+                  {
+                    "Effect": "Allow",
+                    "Principal": {
+                      "Service": [
+                        "lambda.amazonaws.com"
+                      ]
+                    },
+                    "Action": [
+                      "sts:AssumeRole"
+                    ]
+                  }
+                ]
+              },
+              "Policies": [
+                {
+                  "PolicyName": {
+                    "Fn::Join": [
+                      "-",
+                      [
+                        "campaign-manager-pro",
+                        "dev",
+                        "lambda"
+                      ]
+                    ]
+                  },
+                  "PolicyDocument": {
+                    "Version": "2012-10-17",
+                    "Statement": [
+                      {
+                        "Effect": "Allow",
+                        "Action": [
+                          "logs:CreateLogStream",
+                          "logs:CreateLogGroup",
+                          "logs:TagResource"
+                        ],
+                        "Resource": [
+                          {
+                            "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/campaign-manager-pro-dev*:*"
+                          }
+                        ]
+                      },
+                      {
+                        "Effect": "Allow",
+                        "Action": [
+                          "logs:PutLogEvents"
+                        ],
+                        "Resource": [
+                          {
+                            "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/campaign-manager-pro-dev*:*:*"
+                          }
+                        ]
+                      },
+                      {
+                        "Effect": "Allow",
+                        "Action": [
+                          "dynamodb:PutItem",
+                          "dynamodb:GetItem",
+                          "dynamodb:UpdateItem",
+                          "dynamodb:DeleteItem",
+                          "dynamodb:Scan"
+                        ],
+                        "Resource": "arn:aws:dynamodb:sa-east-1:*:table/CampaignsTable"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "Path": "/",
+              "RoleName": {
+                "Fn::Join": [
+                  "-",
+                  [
+                    "campaign-manager-pro",
+                    "dev",
+                    {
+                      "Ref": "AWS::Region"
+                    },
+                    "lambdaRole"
+                  ]
+                ]
+              }
+            }
+          },
+          "CreateCampaignLambdaFunction": {
+            "Type": "AWS::Lambda::Function",
+            "Properties": {
+              "Code": {
+                "S3Bucket": "serverless-framework-deployments-sa-east-1-45d454b9-bc24",
+                "S3Key": "serverless/campaign-manager-pro/dev/1763579240434-2025-11-19T19:07:20.434Z/campaign-manager-pro.zip"
+              },
+              "Handler": "src/handlers/campaigns.createCampaign",
+              "Runtime": "nodejs20.x",
+              "FunctionName": "campaign-manager-pro-dev-createCampaign",
+              "MemorySize": 1024,
+              "Timeout": 6,
+              "Environment": {
+                "Variables": {
+                  "CAMPAIGNS_TABLE": "CampaignsTable"
+                }
+              },
+              "Role": {
+                "Fn::GetAtt": [
+                  "IamRoleLambdaExecution",
+                  "Arn"
+                ]
+              }
+            },
+            "DependsOn": [
+              "CreateCampaignLogGroup"
+            ]
+          },
+          "ListCampaignsLambdaFunction": {
+            "Type": "AWS::Lambda::Function",
+            "Properties": {
+              "Code": {
+                "S3Bucket": "serverless-framework-deployments-sa-east-1-45d454b9-bc24",
+                "S3Key": "serverless/campaign-manager-pro/dev/1763579240434-2025-11-19T19:07:20.434Z/campaign-manager-pro.zip"
+              },
+              "Handler": "src/handlers/campaigns.listCampaigns",
+              "Runtime": "nodejs20.x",
+              "FunctionName": "campaign-manager-pro-dev-listCampaigns",
+              "MemorySize": 1024,
+              "Timeout": 6,
+              "Environment": {
+                "Variables": {
+                  "CAMPAIGNS_TABLE": "CampaignsTable"
+                }
+              },
+              "Role": {
+                "Fn::GetAtt": [
+                  "IamRoleLambdaExecution",
+                  "Arn"
+                ]
+              }
+            },
+            "DependsOn": [
+              "ListCampaignsLogGroup"
+            ]
+          },
+          "GetCampaignLambdaFunction": {
+            "Type": "AWS::Lambda::Function",
+            "Properties": {
+              "Code": {
+                "S3Bucket": "serverless-framework-deployments-sa-east-1-45d454b9-bc24",
+                "S3Key": "serverless/campaign-manager-pro/dev/1763579240434-2025-11-19T19:07:20.434Z/campaign-manager-pro.zip"
+              },
+              "Handler": "src/handlers/campaigns.getCampaign",
+              "Runtime": "nodejs20.x",
+              "FunctionName": "campaign-manager-pro-dev-getCampaign",
+              "MemorySize": 1024,
+              "Timeout": 6,
+              "Environment": {
+                "Variables": {
+                  "CAMPAIGNS_TABLE": "CampaignsTable"
+                }
+              },
+              "Role": {
+                "Fn::GetAtt": [
+                  "IamRoleLambdaExecution",
+                  "Arn"
+                ]
+              }
+            },
+            "DependsOn": [
+              "GetCampaignLogGroup"
+            ]
+          },
+          "UpdateCampaignLambdaFunction": {
+            "Type": "AWS::Lambda::Function",
+            "Properties": {
+              "Code": {
+                "S3Bucket": "serverless-framework-deployments-sa-east-1-45d454b9-bc24",
+                "S3Key": "serverless/campaign-manager-pro/dev/1763579240434-2025-11-19T19:07:20.434Z/campaign-manager-pro.zip"
+              },
+              "Handler": "src/handlers/campaigns.updateCampaign",
+              "Runtime": "nodejs20.x",
+              "FunctionName": "campaign-manager-pro-dev-updateCampaign",
+              "MemorySize": 1024,
+              "Timeout": 6,
+              "Environment": {
+                "Variables": {
+                  "CAMPAIGNS_TABLE": "CampaignsTable"
+                }
+              },
+              "Role": {
+                "Fn::GetAtt": [
+                  "IamRoleLambdaExecution",
+                  "Arn"
+                ]
+              }
+            },
+            "DependsOn": [
+              "UpdateCampaignLogGroup"
+            ]
+          },
+          "DeleteCampaignLambdaFunction": {
+            "Type": "AWS::Lambda::Function",
+            "Properties": {
+              "Code": {
+                "S3Bucket": "serverless-framework-deployments-sa-east-1-45d454b9-bc24",
+                "S3Key": "serverless/campaign-manager-pro/dev/1763579240434-2025-11-19T19:07:20.434Z/campaign-manager-pro.zip"
+              },
+              "Handler": "src/handlers/campaigns.deleteCampaign",
+              "Runtime": "nodejs20.x",
+              "FunctionName": "campaign-manager-pro-dev-deleteCampaign",
+              "MemorySize": 1024,
+              "Timeout": 6,
+              "Environment": {
+                "Variables": {
+                  "CAMPAIGNS_TABLE": "CampaignsTable"
+                }
+              },
+              "Role": {
+                "Fn::GetAtt": [
+                  "IamRoleLambdaExecution",
+                  "Arn"
+                ]
+              }
+            },
+            "DependsOn": [
+              "DeleteCampaignLogGroup"
+            ]
+          },
+          "CreateCampaignLambdaVersionvLw4Q5hwQMa881VlED131hgl2CZtRvRSw0Mpw8EK4": {
+            "Type": "AWS::Lambda::Version",
+            "DeletionPolicy": "Retain",
+            "Properties": {
+              "FunctionName": {
+                "Ref": "CreateCampaignLambdaFunction"
+              },
+              "CodeSha256": "opib9XUCioJ1h6JluTM+62v5M/hwdlN2uoVWgUqimpc="
+            }
+          },
+          "ListCampaignsLambdaVersionLhBP1oTShzHmsaKgwh1GpxaR5e2cOnbueo2OhUtuAUQ": {
+            "Type": "AWS::Lambda::Version",
+            "DeletionPolicy": "Retain",
+            "Properties": {
+              "FunctionName": {
+                "Ref": "ListCampaignsLambdaFunction"
+              },
+              "CodeSha256": "opib9XUCioJ1h6JluTM+62v5M/hwdlN2uoVWgUqimpc="
+            }
+          },
+          "GetCampaignLambdaVersion4baJbyl1wX2rvuk6IEEzaPmVwhJzGUi5lguzMh01WMU": {
+            "Type": "AWS::Lambda::Version",
+            "DeletionPolicy": "Retain",
+            "Properties": {
+              "FunctionName": {
+                "Ref": "GetCampaignLambdaFunction"
+              },
+              "CodeSha256": "opib9XUCioJ1h6JluTM+62v5M/hwdlN2uoVWgUqimpc="
+            }
+          },
+          "UpdateCampaignLambdaVersionUUM7wjlOxrfvPfiRY2JwXOcMCs1cXJK0tOpbI4B4rw": {
+            "Type": "AWS::Lambda::Version",
+            "DeletionPolicy": "Retain",
+            "Properties": {
+              "FunctionName": {
+                "Ref": "UpdateCampaignLambdaFunction"
+              },
+              "CodeSha256": "opib9XUCioJ1h6JluTM+62v5M/hwdlN2uoVWgUqimpc="
+            }
+          },
+          "DeleteCampaignLambdaVersionRaHhjHXiyaKfHU2dCu4cvElin9LuoaIx7IH0DSnTY": {
+            "Type": "AWS::Lambda::Version",
+            "DeletionPolicy": "Retain",
+            "Properties": {
+              "FunctionName": {
+                "Ref": "DeleteCampaignLambdaFunction"
+              },
+              "CodeSha256": "opib9XUCioJ1h6JluTM+62v5M/hwdlN2uoVWgUqimpc="
+            }
+          },
+          "HttpApi": {
+            "Type": "AWS::ApiGatewayV2::Api",
+            "Properties": {
+              "Name": "dev-campaign-manager-pro",
+              "ProtocolType": "HTTP",
+              "CorsConfiguration": {
+                "AllowCredentials": "<REDACTED>",
+                "AllowHeaders": [
+                  "Content-Type",
+                  "X-Amz-Date",
+                  "Authorization",
+                  "X-Api-Key",
+                  "X-Amz-Security-Token",
+                  "X-Amz-User-Agent",
+                  "X-Amzn-Trace-Id"
+                ],
+                "AllowMethods": [
+                  "OPTIONS",
+                  "POST",
+                  "GET",
+                  "PUT",
+                  "DELETE"
+                ],
+                "AllowOrigins": [
+                  "*"
+                ]
+              }
+            }
+          },
+          "HttpApiStage": {
+            "Type": "AWS::ApiGatewayV2::Stage",
+            "Properties": {
+              "ApiId": {
+                "Ref": "HttpApi"
+              },
+              "StageName": "$default",
+              "AutoDeploy": true,
+              "DefaultRouteSettings": {
+                "DetailedMetricsEnabled": false
+              }
+            }
+          },
+          "CreateCampaignLambdaPermissionHttpApi": {
+            "Type": "AWS::Lambda::Permission",
+            "Properties": {
+              "FunctionName": {
+                "Fn::GetAtt": [
+                  "CreateCampaignLambdaFunction",
+                  "Arn"
+                ]
+              },
+              "Action": "lambda:InvokeFunction",
+              "Principal": "apigateway.amazonaws.com",
+              "SourceArn": {
+                "Fn::Join": [
+                  "",
+                  [
+                    "arn:",
+                    {
+                      "Ref": "AWS::Partition"
+                    },
+                    ":execute-api:",
+                    {
+                      "Ref": "AWS::Region"
+                    },
+                    ":",
+                    {
+                      "Ref": "AWS::AccountId"
+                    },
+                    ":",
+                    {
+                      "Ref": "HttpApi"
+                    },
+                    "/*"
+                  ]
+                ]
+              }
+            }
+          },
+          "HttpApiIntegrationCreateCampaign": {
+            "Type": "AWS::ApiGatewayV2::Integration",
+            "Properties": {
+              "ApiId": {
+                "Ref": "HttpApi"
+              },
+              "IntegrationType": "AWS_PROXY",
+              "IntegrationUri": {
+                "Fn::GetAtt": [
+                  "CreateCampaignLambdaFunction",
+                  "Arn"
+                ]
+              },
+              "PayloadFormatVersion": "2.0",
+              "TimeoutInMillis": 30000
+            }
+          },
+          "HttpApiRoutePostCampaigns": {
+            "Type": "AWS::ApiGatewayV2::Route",
+            "Properties": {
+              "ApiId": {
+                "Ref": "HttpApi"
+              },
+              "RouteKey": "POST /campaigns",
+              "Target": {
+                "Fn::Join": [
+                  "/",
+                  [
+                    "integrations",
+                    {
+                      "Ref": "HttpApiIntegrationCreateCampaign"
+                    }
+                  ]
+                ]
+              }
+            },
+            "DependsOn": "HttpApiIntegrationCreateCampaign"
+          },
+          "ListCampaignsLambdaPermissionHttpApi": {
+            "Type": "AWS::Lambda::Permission",
+            "Properties": {
+              "FunctionName": {
+                "Fn::GetAtt": [
+                  "ListCampaignsLambdaFunction",
+                  "Arn"
+                ]
+              },
+              "Action": "lambda:InvokeFunction",
+              "Principal": "apigateway.amazonaws.com",
+              "SourceArn": {
+                "Fn::Join": [
+                  "",
+                  [
+                    "arn:",
+                    {
+                      "Ref": "AWS::Partition"
+                    },
+                    ":execute-api:",
+                    {
+                      "Ref": "AWS::Region"
+                    },
+                    ":",
+                    {
+                      "Ref": "AWS::AccountId"
+                    },
+                    ":",
+                    {
+                      "Ref": "HttpApi"
+                    },
+                    "/*"
+                  ]
+                ]
+              }
+            }
+          },
+          "HttpApiIntegrationListCampaigns": {
+            "Type": "AWS::ApiGatewayV2::Integration",
+            "Properties": {
+              "ApiId": {
+                "Ref": "HttpApi"
+              },
+              "IntegrationType": "AWS_PROXY",
+              "IntegrationUri": {
+                "Fn::GetAtt": [
+                  "ListCampaignsLambdaFunction",
+                  "Arn"
+                ]
+              },
+              "PayloadFormatVersion": "2.0",
+              "TimeoutInMillis": 30000
+            }
+          },
+          "HttpApiRouteGetCampaigns": {
+            "Type": "AWS::ApiGatewayV2::Route",
+            "Properties": {
+              "ApiId": {
+                "Ref": "HttpApi"
+              },
+              "RouteKey": "GET /campaigns",
+              "Target": {
+                "Fn::Join": [
+                  "/",
+                  [
+                    "integrations",
+                    {
+                      "Ref": "HttpApiIntegrationListCampaigns"
+                    }
+                  ]
+                ]
+              }
+            },
+            "DependsOn": "HttpApiIntegrationListCampaigns"
+          },
+          "GetCampaignLambdaPermissionHttpApi": {
+            "Type": "AWS::Lambda::Permission",
+            "Properties": {
+              "FunctionName": {
+                "Fn::GetAtt": [
+                  "GetCampaignLambdaFunction",
+                  "Arn"
+                ]
+              },
+              "Action": "lambda:InvokeFunction",
+              "Principal": "apigateway.amazonaws.com",
+              "SourceArn": {
+                "Fn::Join": [
+                  "",
+                  [
+                    "arn:",
+                    {
+                      "Ref": "AWS::Partition"
+                    },
+                    ":execute-api:",
+                    {
+                      "Ref": "AWS::Region"
+                    },
+                    ":",
+                    {
+                      "Ref": "AWS::AccountId"
+                    },
+                    ":",
+                    {
+                      "Ref": "HttpApi"
+                    },
+                    "/*"
+                  ]
+                ]
+              }
+            }
+          },
+          "HttpApiIntegrationGetCampaign": {
+            "Type": "AWS::ApiGatewayV2::Integration",
+            "Properties": {
+              "ApiId": {
+                "Ref": "HttpApi"
+              },
+              "IntegrationType": "AWS_PROXY",
+              "IntegrationUri": {
+                "Fn::GetAtt": [
+                  "GetCampaignLambdaFunction",
+                  "Arn"
+                ]
+              },
+              "PayloadFormatVersion": "2.0",
+              "TimeoutInMillis": 30000
+            }
+          },
+          "HttpApiRouteGetCampaignsIdVar": {
+            "Type": "AWS::ApiGatewayV2::Route",
+            "Properties": {
+              "ApiId": {
+                "Ref": "HttpApi"
+              },
+              "RouteKey": "GET /campaigns/{id}",
+              "Target": {
+                "Fn::Join": [
+                  "/",
+                  [
+                    "integrations",
+                    {
+                      "Ref": "HttpApiIntegrationGetCampaign"
+                    }
+                  ]
+                ]
+              }
+            },
+            "DependsOn": "HttpApiIntegrationGetCampaign"
+          },
+          "UpdateCampaignLambdaPermissionHttpApi": {
+            "Type": "AWS::Lambda::Permission",
+            "Properties": {
+              "FunctionName": {
+                "Fn::GetAtt": [
+                  "UpdateCampaignLambdaFunction",
+                  "Arn"
+                ]
+              },
+              "Action": "lambda:InvokeFunction",
+              "Principal": "apigateway.amazonaws.com",
+              "SourceArn": {
+                "Fn::Join": [
+                  "",
+                  [
+                    "arn:",
+                    {
+                      "Ref": "AWS::Partition"
+                    },
+                    ":execute-api:",
+                    {
+                      "Ref": "AWS::Region"
+                    },
+                    ":",
+                    {
+                      "Ref": "AWS::AccountId"
+                    },
+                    ":",
+                    {
+                      "Ref": "HttpApi"
+                    },
+                    "/*"
+                  ]
+                ]
+              }
+            }
+          },
+          "HttpApiIntegrationUpdateCampaign": {
+            "Type": "AWS::ApiGatewayV2::Integration",
+            "Properties": {
+              "ApiId": {
+                "Ref": "HttpApi"
+              },
+              "IntegrationType": "AWS_PROXY",
+              "IntegrationUri": {
+                "Fn::GetAtt": [
+                  "UpdateCampaignLambdaFunction",
+                  "Arn"
+                ]
+              },
+              "PayloadFormatVersion": "2.0",
+              "TimeoutInMillis": 30000
+            }
+          },
+          "HttpApiRoutePutCampaignsIdVar": {
+            "Type": "AWS::ApiGatewayV2::Route",
+            "Properties": {
+              "ApiId": {
+                "Ref": "HttpApi"
+              },
+              "RouteKey": "PUT /campaigns/{id}",
+              "Target": {
+                "Fn::Join": [
+                  "/",
+                  [
+                    "integrations",
+                    {
+                      "Ref": "HttpApiIntegrationUpdateCampaign"
+                    }
+                  ]
+                ]
+              }
+            },
+            "DependsOn": "HttpApiIntegrationUpdateCampaign"
+          },
+          "DeleteCampaignLambdaPermissionHttpApi": {
+            "Type": "AWS::Lambda::Permission",
+            "Properties": {
+              "FunctionName": {
+                "Fn::GetAtt": [
+                  "DeleteCampaignLambdaFunction",
+                  "Arn"
+                ]
+              },
+              "Action": "lambda:InvokeFunction",
+              "Principal": "apigateway.amazonaws.com",
+              "SourceArn": {
+                "Fn::Join": [
+                  "",
+                  [
+                    "arn:",
+                    {
+                      "Ref": "AWS::Partition"
+                    },
+                    ":execute-api:",
+                    {
+                      "Ref": "AWS::Region"
+                    },
+                    ":",
+                    {
+                      "Ref": "AWS::AccountId"
+                    },
+                    ":",
+                    {
+                      "Ref": "HttpApi"
+                    },
+                    "/*"
+                  ]
+                ]
+              }
+            }
+          },
+          "HttpApiIntegrationDeleteCampaign": {
+            "Type": "AWS::ApiGatewayV2::Integration",
+            "Properties": {
+              "ApiId": {
+                "Ref": "HttpApi"
+              },
+              "IntegrationType": "AWS_PROXY",
+              "IntegrationUri": {
+                "Fn::GetAtt": [
+                  "DeleteCampaignLambdaFunction",
+                  "Arn"
+                ]
+              },
+              "PayloadFormatVersion": "2.0",
+              "TimeoutInMillis": 30000
+            }
+          },
+          "HttpApiRouteDeleteCampaignsIdVar": {
+            "Type": "AWS::ApiGatewayV2::Route",
+            "Properties": {
+              "ApiId": {
+                "Ref": "HttpApi"
+              },
+              "RouteKey": "DELETE /campaigns/{id}",
+              "Target": {
+                "Fn::Join": [
+                  "/",
+                  [
+                    "integrations",
+                    {
+                      "Ref": "HttpApiIntegrationDeleteCampaign"
+                    }
+                  ]
+                ]
+              }
+            },
+            "DependsOn": "HttpApiIntegrationDeleteCampaign"
+          },
+          "CampaignsTable": {
+            "Type": "AWS::DynamoDB::Table",
+            "Properties": {
+              "TableName": "CampaignsTable",
+              "BillingMode": "PAY_PER_REQUEST",
+              "AttributeDefinitions": [
+                {
+                  "AttributeName": "campaignId",
+                  "AttributeType": "S"
+                }
+              ],
+              "KeySchema": [
+                {
+                  "AttributeName": "campaignId",
+                  "KeyType": "HASH"
+                }
+              ]
+            }
+          }
+        },
+        "Outputs": {
+          "ServerlessDeploymentBucketName": {
+            "Value": "serverless-framework-deployments-sa-east-1-45d454b9-bc24",
+            "Export": {
+              "Name": "sls-campaign-manager-pro-dev-ServerlessDeploymentBucketName"
+            }
+          },
+          "CreateCampaignLambdaFunctionQualifiedArn": {
+            "Description": "Current Lambda function version",
+            "Value": {
+              "Ref": "CreateCampaignLambdaVersionvLw4Q5hwQMa881VlED131hgl2CZtRvRSw0Mpw8EK4"
+            },
+            "Export": {
+              "Name": "sls-campaign-manager-pro-dev-CreateCampaignLambdaFunctionQualifiedArn"
+            }
+          },
+          "ListCampaignsLambdaFunctionQualifiedArn": {
+            "Description": "Current Lambda function version",
+            "Value": {
+              "Ref": "ListCampaignsLambdaVersionLhBP1oTShzHmsaKgwh1GpxaR5e2cOnbueo2OhUtuAUQ"
+            },
+            "Export": {
+              "Name": "sls-campaign-manager-pro-dev-ListCampaignsLambdaFunctionQualifiedArn"
+            }
+          },
+          "GetCampaignLambdaFunctionQualifiedArn": {
+            "Description": "Current Lambda function version",
+            "Value": {
+              "Ref": "GetCampaignLambdaVersion4baJbyl1wX2rvuk6IEEzaPmVwhJzGUi5lguzMh01WMU"
+            },
+            "Export": {
+              "Name": "sls-campaign-manager-pro-dev-GetCampaignLambdaFunctionQualifiedArn"
+            }
+          },
+          "UpdateCampaignLambdaFunctionQualifiedArn": {
+            "Description": "Current Lambda function version",
+            "Value": {
+              "Ref": "UpdateCampaignLambdaVersionUUM7wjlOxrfvPfiRY2JwXOcMCs1cXJK0tOpbI4B4rw"
+            },
+            "Export": {
+              "Name": "sls-campaign-manager-pro-dev-UpdateCampaignLambdaFunctionQualifiedArn"
+            }
+          },
+          "DeleteCampaignLambdaFunctionQualifiedArn": {
+            "Description": "Current Lambda function version",
+            "Value": {
+              "Ref": "DeleteCampaignLambdaVersionRaHhjHXiyaKfHU2dCu4cvElin9LuoaIx7IH0DSnTY"
+            },
+            "Export": {
+              "Name": "sls-campaign-manager-pro-dev-DeleteCampaignLambdaFunctionQualifiedArn"
+            }
+          },
+          "HttpApiId": {
+            "Description": "Id of the HTTP API",
+            "Value": {
+              "Ref": "HttpApi"
+            },
+            "Export": {
+              "Name": "sls-campaign-manager-pro-dev-HttpApiId"
+            }
+          },
+          "HttpApiUrl": {
+            "Description": "URL of the HTTP API",
+            "Value": {
+              "Fn::Join": [
+                "",
+                [
+                  "https://",
+                  {
+                    "Ref": "HttpApi"
+                  },
+                  ".execute-api.",
+                  {
+                    "Ref": "AWS::Region"
+                  },
+                  ".",
+                  {
+                    "Ref": "AWS::URLSuffix"
+                  }
+                ]
+              ]
+            },
+            "Export": {
+              "Name": "sls-campaign-manager-pro-dev-HttpApiUrl"
+            }
+          }
+        }
+      },
+      "vpc": {}
+    },
+    "dashboard": {
+      "isEnabledForService": false,
+      "requiredAuthentication": false,
+      "orgFeaturesInUse": null,
+      "orgObservabilityIntegrations": null,
+      "serviceAppId": null,
+      "serviceProvider": null,
+      "instanceParameters": null
+    },
+    "serviceRawFile": "service: campaign-manager-pro\n\nframeworkVersion: \"4\"\n\nprovider:\n  name: aws\n  runtime: nodejs20.x\n  region: sa-east-1\n  stage: dev\n  environment:\n    CAMPAIGNS_TABLE: CampaignsTable\n\n  httpApi:\n    cors:\n      allowOrigins:\n        - \"http://localhost:5173\"\n        - \"*\"\n      allowMethods:\n        - GET\n        - POST\n        - PUT\n        - DELETE\n        - OPTIONS\n      allowHeaders:\n        - Content-Type\n        - Authorization\n\n  iam:\n    role:\n      statements:\n        - Effect: Allow\n          Action:\n            - dynamodb:PutItem\n            - dynamodb:GetItem\n            - dynamodb:UpdateItem\n            - dynamodb:DeleteItem\n            - dynamodb:Scan\n          Resource: arn:aws:dynamodb:sa-east-1:*:table/CampaignsTable\n\nfunctions:\n  createCampaign:\n    handler: src/handlers/campaigns.createCampaign\n    events:\n      - httpApi:\n          method: POST\n          path: /campaigns\n\n  listCampaigns:\n    handler: src/handlers/campaigns.listCampaigns\n    events:\n      - httpApi:\n          method: GET\n          path: /campaigns\n\n  getCampaign:\n    handler: src/handlers/campaigns.getCampaign\n    events:\n      - httpApi:\n          method: GET\n          path: /campaigns/{id}\n\n  updateCampaign:\n    handler: src/handlers/campaigns.updateCampaign\n    events:\n      - httpApi:\n          method: PUT\n          path: /campaigns/{id}\n\n  deleteCampaign:\n    handler: src/handlers/campaigns.deleteCampaign\n    events:\n      - httpApi:\n          method: DELETE\n          path: /campaigns/{id}\n\nresources:\n  Resources:\n    CampaignsTable:\n      Type: AWS::DynamoDB::Table\n      Properties:\n        TableName: CampaignsTable\n        BillingMode: PAY_PER_REQUEST\n        AttributeDefinitions:\n          - AttributeName: campaignId\n            AttributeType: S\n        KeySchema:\n          - AttributeName: campaignId\n            KeyType: HASH",
+    "command": [
+      "deploy"
+    ],
+    "options": {},
+    "orgId": "0c669f3a-23fe-49c2-bdd8-6dfeede87007",
+    "orgName": "serverlessdeployusmedia",
+    "userId": "ql20HntWyqXqDQlRcP",
+    "userName": "serverlessdeployusmedia",
+    "serviceProviderAwsAccountId": "099656499317",
+    "serviceProviderAwsCfStackName": "campaign-manager-pro-dev",
+    "serviceProviderAwsCfStackId": "arn:aws:cloudformation:sa-east-1:099656499317:stack/campaign-manager-pro-dev/a1a00630-c575-11f0-ae19-0ac8ead25103",
+    "serviceProviderAwsCfStackCreated": "2025-11-19T18:29:06.674Z",
+    "serviceProviderAwsCfStackUpdated": "2025-11-19T18:48:27.681Z",
+    "serviceProviderAwsCfStackStatus": "UPDATE_COMPLETE",
+    "serviceProviderAwsCfStackOutputs": [
+      {
+        "OutputKey": "DeleteCampaignLambdaFunctionQualifiedArn",
+        "OutputValue": "arn:aws:lambda:sa-east-1:099656499317:function:campaign-manager-pro-dev-deleteCampaign:4",
+        "Description": "Current Lambda function version",
+        "ExportName": "sls-campaign-manager-pro-dev-DeleteCampaignLambdaFunctionQualifiedArn"
+      },
+      {
+        "OutputKey": "UpdateCampaignLambdaFunctionQualifiedArn",
+        "OutputValue": "arn:aws:lambda:sa-east-1:099656499317:function:campaign-manager-pro-dev-updateCampaign:4",
+        "Description": "Current Lambda function version",
+        "ExportName": "sls-campaign-manager-pro-dev-UpdateCampaignLambdaFunctionQualifiedArn"
+      },
+      {
+        "OutputKey": "ListCampaignsLambdaFunctionQualifiedArn",
+        "OutputValue": "arn:aws:lambda:sa-east-1:099656499317:function:campaign-manager-pro-dev-listCampaigns:4",
+        "Description": "Current Lambda function version",
+        "ExportName": "sls-campaign-manager-pro-dev-ListCampaignsLambdaFunctionQualifiedArn"
+      },
+      {
+        "OutputKey": "CreateCampaignLambdaFunctionQualifiedArn",
+        "OutputValue": "arn:aws:lambda:sa-east-1:099656499317:function:campaign-manager-pro-dev-createCampaign:4",
+        "Description": "Current Lambda function version",
+        "ExportName": "sls-campaign-manager-pro-dev-CreateCampaignLambdaFunctionQualifiedArn"
+      },
+      {
+        "OutputKey": "GetCampaignLambdaFunctionQualifiedArn",
+        "OutputValue": "arn:aws:lambda:sa-east-1:099656499317:function:campaign-manager-pro-dev-getCampaign:4",
+        "Description": "Current Lambda function version",
+        "ExportName": "sls-campaign-manager-pro-dev-GetCampaignLambdaFunctionQualifiedArn"
+      },
+      {
+        "OutputKey": "HttpApiId",
+        "OutputValue": "5997dcmmdd",
+        "Description": "Id of the HTTP API",
+        "ExportName": "sls-campaign-manager-pro-dev-HttpApiId"
+      },
+      {
+        "OutputKey": "ServerlessDeploymentBucketName",
+        "OutputValue": "serverless-framework-deployments-sa-east-1-45d454b9-bc24",
+        "ExportName": "sls-campaign-manager-pro-dev-ServerlessDeploymentBucketName"
+      },
+      {
+        "OutputKey": "HttpApiUrl",
+        "OutputValue": "https://5997dcmmdd.execute-api.sa-east-1.amazonaws.com",
+        "Description": "URL of the HTTP API",
+        "ExportName": "sls-campaign-manager-pro-dev-HttpApiUrl"
+      }
+    ],
+    "compiledCloudFormationTemplate": {
+      "AWSTemplateFormatVersion": "2010-09-09",
+      "Description": "The AWS CloudFormation template for this Serverless application",
+      "Resources": {
+        "CreateCampaignLogGroup": {
+          "Type": "AWS::Logs::LogGroup",
+          "Properties": {
+            "LogGroupName": "/aws/lambda/campaign-manager-pro-dev-createCampaign"
+          }
+        },
+        "ListCampaignsLogGroup": {
+          "Type": "AWS::Logs::LogGroup",
+          "Properties": {
+            "LogGroupName": "/aws/lambda/campaign-manager-pro-dev-listCampaigns"
+          }
+        },
+        "GetCampaignLogGroup": {
+          "Type": "AWS::Logs::LogGroup",
+          "Properties": {
+            "LogGroupName": "/aws/lambda/campaign-manager-pro-dev-getCampaign"
+          }
+        },
+        "UpdateCampaignLogGroup": {
+          "Type": "AWS::Logs::LogGroup",
+          "Properties": {
+            "LogGroupName": "/aws/lambda/campaign-manager-pro-dev-updateCampaign"
+          }
+        },
+        "DeleteCampaignLogGroup": {
+          "Type": "AWS::Logs::LogGroup",
+          "Properties": {
+            "LogGroupName": "/aws/lambda/campaign-manager-pro-dev-deleteCampaign"
+          }
+        },
+        "IamRoleLambdaExecution": {
+          "Type": "AWS::IAM::Role",
+          "Properties": {
+            "AssumeRolePolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Principal": {
+                    "Service": [
+                      "lambda.amazonaws.com"
+                    ]
+                  },
+                  "Action": [
+                    "sts:AssumeRole"
+                  ]
+                }
+              ]
+            },
+            "Policies": [
+              {
+                "PolicyName": {
+                  "Fn::Join": [
+                    "-",
+                    [
+                      "campaign-manager-pro",
+                      "dev",
+                      "lambda"
+                    ]
+                  ]
+                },
+                "PolicyDocument": {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "logs:CreateLogStream",
+                        "logs:CreateLogGroup",
+                        "logs:TagResource"
+                      ],
+                      "Resource": [
+                        {
+                          "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/campaign-manager-pro-dev*:*"
+                        }
+                      ]
+                    },
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "logs:PutLogEvents"
+                      ],
+                      "Resource": [
+                        {
+                          "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/campaign-manager-pro-dev*:*:*"
+                        }
+                      ]
+                    },
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "dynamodb:PutItem",
+                        "dynamodb:GetItem",
+                        "dynamodb:UpdateItem",
+                        "dynamodb:DeleteItem",
+                        "dynamodb:Scan"
+                      ],
+                      "Resource": "arn:aws:dynamodb:sa-east-1:*:table/CampaignsTable"
+                    }
+                  ]
+                }
+              }
+            ],
+            "Path": "/",
+            "RoleName": {
+              "Fn::Join": [
+                "-",
+                [
+                  "campaign-manager-pro",
+                  "dev",
+                  {
+                    "Ref": "AWS::Region"
+                  },
+                  "lambdaRole"
+                ]
+              ]
+            }
+          }
+        },
+        "CreateCampaignLambdaFunction": {
+          "Type": "AWS::Lambda::Function",
+          "Properties": {
+            "Code": {
+              "S3Bucket": "serverless-framework-deployments-sa-east-1-45d454b9-bc24",
+              "S3Key": "serverless/campaign-manager-pro/dev/1763579240434-2025-11-19T19:07:20.434Z/campaign-manager-pro.zip"
+            },
+            "Handler": "src/handlers/campaigns.createCampaign",
+            "Runtime": "nodejs20.x",
+            "FunctionName": "campaign-manager-pro-dev-createCampaign",
+            "MemorySize": 1024,
+            "Timeout": 6,
+            "Environment": {
+              "Variables": {
+                "CAMPAIGNS_TABLE": "CampaignsTable"
+              }
+            },
+            "Role": {
+              "Fn::GetAtt": [
+                "IamRoleLambdaExecution",
+                "Arn"
+              ]
+            }
+          },
+          "DependsOn": [
+            "CreateCampaignLogGroup"
+          ]
+        },
+        "ListCampaignsLambdaFunction": {
+          "Type": "AWS::Lambda::Function",
+          "Properties": {
+            "Code": {
+              "S3Bucket": "serverless-framework-deployments-sa-east-1-45d454b9-bc24",
+              "S3Key": "serverless/campaign-manager-pro/dev/1763579240434-2025-11-19T19:07:20.434Z/campaign-manager-pro.zip"
+            },
+            "Handler": "src/handlers/campaigns.listCampaigns",
+            "Runtime": "nodejs20.x",
+            "FunctionName": "campaign-manager-pro-dev-listCampaigns",
+            "MemorySize": 1024,
+            "Timeout": 6,
+            "Environment": {
+              "Variables": {
+                "CAMPAIGNS_TABLE": "CampaignsTable"
+              }
+            },
+            "Role": {
+              "Fn::GetAtt": [
+                "IamRoleLambdaExecution",
+                "Arn"
+              ]
+            }
+          },
+          "DependsOn": [
+            "ListCampaignsLogGroup"
+          ]
+        },
+        "GetCampaignLambdaFunction": {
+          "Type": "AWS::Lambda::Function",
+          "Properties": {
+            "Code": {
+              "S3Bucket": "serverless-framework-deployments-sa-east-1-45d454b9-bc24",
+              "S3Key": "serverless/campaign-manager-pro/dev/1763579240434-2025-11-19T19:07:20.434Z/campaign-manager-pro.zip"
+            },
+            "Handler": "src/handlers/campaigns.getCampaign",
+            "Runtime": "nodejs20.x",
+            "FunctionName": "campaign-manager-pro-dev-getCampaign",
+            "MemorySize": 1024,
+            "Timeout": 6,
+            "Environment": {
+              "Variables": {
+                "CAMPAIGNS_TABLE": "CampaignsTable"
+              }
+            },
+            "Role": {
+              "Fn::GetAtt": [
+                "IamRoleLambdaExecution",
+                "Arn"
+              ]
+            }
+          },
+          "DependsOn": [
+            "GetCampaignLogGroup"
+          ]
+        },
+        "UpdateCampaignLambdaFunction": {
+          "Type": "AWS::Lambda::Function",
+          "Properties": {
+            "Code": {
+              "S3Bucket": "serverless-framework-deployments-sa-east-1-45d454b9-bc24",
+              "S3Key": "serverless/campaign-manager-pro/dev/1763579240434-2025-11-19T19:07:20.434Z/campaign-manager-pro.zip"
+            },
+            "Handler": "src/handlers/campaigns.updateCampaign",
+            "Runtime": "nodejs20.x",
+            "FunctionName": "campaign-manager-pro-dev-updateCampaign",
+            "MemorySize": 1024,
+            "Timeout": 6,
+            "Environment": {
+              "Variables": {
+                "CAMPAIGNS_TABLE": "CampaignsTable"
+              }
+            },
+            "Role": {
+              "Fn::GetAtt": [
+                "IamRoleLambdaExecution",
+                "Arn"
+              ]
+            }
+          },
+          "DependsOn": [
+            "UpdateCampaignLogGroup"
+          ]
+        },
+        "DeleteCampaignLambdaFunction": {
+          "Type": "AWS::Lambda::Function",
+          "Properties": {
+            "Code": {
+              "S3Bucket": "serverless-framework-deployments-sa-east-1-45d454b9-bc24",
+              "S3Key": "serverless/campaign-manager-pro/dev/1763579240434-2025-11-19T19:07:20.434Z/campaign-manager-pro.zip"
+            },
+            "Handler": "src/handlers/campaigns.deleteCampaign",
+            "Runtime": "nodejs20.x",
+            "FunctionName": "campaign-manager-pro-dev-deleteCampaign",
+            "MemorySize": 1024,
+            "Timeout": 6,
+            "Environment": {
+              "Variables": {
+                "CAMPAIGNS_TABLE": "CampaignsTable"
+              }
+            },
+            "Role": {
+              "Fn::GetAtt": [
+                "IamRoleLambdaExecution",
+                "Arn"
+              ]
+            }
+          },
+          "DependsOn": [
+            "DeleteCampaignLogGroup"
+          ]
+        },
+        "CreateCampaignLambdaVersionvLw4Q5hwQMa881VlED131hgl2CZtRvRSw0Mpw8EK4": {
+          "Type": "AWS::Lambda::Version",
+          "DeletionPolicy": "Retain",
+          "Properties": {
+            "FunctionName": {
+              "Ref": "CreateCampaignLambdaFunction"
+            },
+            "CodeSha256": "opib9XUCioJ1h6JluTM+62v5M/hwdlN2uoVWgUqimpc="
+          }
+        },
+        "ListCampaignsLambdaVersionLhBP1oTShzHmsaKgwh1GpxaR5e2cOnbueo2OhUtuAUQ": {
+          "Type": "AWS::Lambda::Version",
+          "DeletionPolicy": "Retain",
+          "Properties": {
+            "FunctionName": {
+              "Ref": "ListCampaignsLambdaFunction"
+            },
+            "CodeSha256": "opib9XUCioJ1h6JluTM+62v5M/hwdlN2uoVWgUqimpc="
+          }
+        },
+        "GetCampaignLambdaVersion4baJbyl1wX2rvuk6IEEzaPmVwhJzGUi5lguzMh01WMU": {
+          "Type": "AWS::Lambda::Version",
+          "DeletionPolicy": "Retain",
+          "Properties": {
+            "FunctionName": {
+              "Ref": "GetCampaignLambdaFunction"
+            },
+            "CodeSha256": "opib9XUCioJ1h6JluTM+62v5M/hwdlN2uoVWgUqimpc="
+          }
+        },
+        "UpdateCampaignLambdaVersionUUM7wjlOxrfvPfiRY2JwXOcMCs1cXJK0tOpbI4B4rw": {
+          "Type": "AWS::Lambda::Version",
+          "DeletionPolicy": "Retain",
+          "Properties": {
+            "FunctionName": {
+              "Ref": "UpdateCampaignLambdaFunction"
+            },
+            "CodeSha256": "opib9XUCioJ1h6JluTM+62v5M/hwdlN2uoVWgUqimpc="
+          }
+        },
+        "DeleteCampaignLambdaVersionRaHhjHXiyaKfHU2dCu4cvElin9LuoaIx7IH0DSnTY": {
+          "Type": "AWS::Lambda::Version",
+          "DeletionPolicy": "Retain",
+          "Properties": {
+            "FunctionName": {
+              "Ref": "DeleteCampaignLambdaFunction"
+            },
+            "CodeSha256": "opib9XUCioJ1h6JluTM+62v5M/hwdlN2uoVWgUqimpc="
+          }
+        },
+        "HttpApi": {
+          "Type": "AWS::ApiGatewayV2::Api",
+          "Properties": {
+            "Name": "dev-campaign-manager-pro",
+            "ProtocolType": "HTTP",
+            "CorsConfiguration": {
+              "AllowHeaders": [
+                "Content-Type",
+                "X-Amz-Date",
+                "Authorization",
+                "X-Api-Key",
+                "X-Amz-Security-Token",
+                "X-Amz-User-Agent",
+                "X-Amzn-Trace-Id"
+              ],
+              "AllowMethods": [
+                "OPTIONS",
+                "POST",
+                "GET",
+                "PUT",
+                "DELETE"
+              ],
+              "AllowOrigins": [
+                "*"
+              ]
+            }
+          }
+        },
+        "HttpApiStage": {
+          "Type": "AWS::ApiGatewayV2::Stage",
+          "Properties": {
+            "ApiId": {
+              "Ref": "HttpApi"
+            },
+            "StageName": "$default",
+            "AutoDeploy": true,
+            "DefaultRouteSettings": {
+              "DetailedMetricsEnabled": false
+            }
+          }
+        },
+        "CreateCampaignLambdaPermissionHttpApi": {
+          "Type": "AWS::Lambda::Permission",
+          "Properties": {
+            "FunctionName": {
+              "Fn::GetAtt": [
+                "CreateCampaignLambdaFunction",
+                "Arn"
+              ]
+            },
+            "Action": "lambda:InvokeFunction",
+            "Principal": "apigateway.amazonaws.com",
+            "SourceArn": {
+              "Fn::Join": [
+                "",
+                [
+                  "arn:",
+                  {
+                    "Ref": "AWS::Partition"
+                  },
+                  ":execute-api:",
+                  {
+                    "Ref": "AWS::Region"
+                  },
+                  ":",
+                  {
+                    "Ref": "AWS::AccountId"
+                  },
+                  ":",
+                  {
+                    "Ref": "HttpApi"
+                  },
+                  "/*"
+                ]
+              ]
+            }
+          }
+        },
+        "HttpApiIntegrationCreateCampaign": {
+          "Type": "AWS::ApiGatewayV2::Integration",
+          "Properties": {
+            "ApiId": {
+              "Ref": "HttpApi"
+            },
+            "IntegrationType": "AWS_PROXY",
+            "IntegrationUri": {
+              "Fn::GetAtt": [
+                "CreateCampaignLambdaFunction",
+                "Arn"
+              ]
+            },
+            "PayloadFormatVersion": "2.0",
+            "TimeoutInMillis": 30000
+          }
+        },
+        "HttpApiRoutePostCampaigns": {
+          "Type": "AWS::ApiGatewayV2::Route",
+          "Properties": {
+            "ApiId": {
+              "Ref": "HttpApi"
+            },
+            "RouteKey": "POST /campaigns",
+            "Target": {
+              "Fn::Join": [
+                "/",
+                [
+                  "integrations",
+                  {
+                    "Ref": "HttpApiIntegrationCreateCampaign"
+                  }
+                ]
+              ]
+            }
+          },
+          "DependsOn": "HttpApiIntegrationCreateCampaign"
+        },
+        "ListCampaignsLambdaPermissionHttpApi": {
+          "Type": "AWS::Lambda::Permission",
+          "Properties": {
+            "FunctionName": {
+              "Fn::GetAtt": [
+                "ListCampaignsLambdaFunction",
+                "Arn"
+              ]
+            },
+            "Action": "lambda:InvokeFunction",
+            "Principal": "apigateway.amazonaws.com",
+            "SourceArn": {
+              "Fn::Join": [
+                "",
+                [
+                  "arn:",
+                  {
+                    "Ref": "AWS::Partition"
+                  },
+                  ":execute-api:",
+                  {
+                    "Ref": "AWS::Region"
+                  },
+                  ":",
+                  {
+                    "Ref": "AWS::AccountId"
+                  },
+                  ":",
+                  {
+                    "Ref": "HttpApi"
+                  },
+                  "/*"
+                ]
+              ]
+            }
+          }
+        },
+        "HttpApiIntegrationListCampaigns": {
+          "Type": "AWS::ApiGatewayV2::Integration",
+          "Properties": {
+            "ApiId": {
+              "Ref": "HttpApi"
+            },
+            "IntegrationType": "AWS_PROXY",
+            "IntegrationUri": {
+              "Fn::GetAtt": [
+                "ListCampaignsLambdaFunction",
+                "Arn"
+              ]
+            },
+            "PayloadFormatVersion": "2.0",
+            "TimeoutInMillis": 30000
+          }
+        },
+        "HttpApiRouteGetCampaigns": {
+          "Type": "AWS::ApiGatewayV2::Route",
+          "Properties": {
+            "ApiId": {
+              "Ref": "HttpApi"
+            },
+            "RouteKey": "GET /campaigns",
+            "Target": {
+              "Fn::Join": [
+                "/",
+                [
+                  "integrations",
+                  {
+                    "Ref": "HttpApiIntegrationListCampaigns"
+                  }
+                ]
+              ]
+            }
+          },
+          "DependsOn": "HttpApiIntegrationListCampaigns"
+        },
+        "GetCampaignLambdaPermissionHttpApi": {
+          "Type": "AWS::Lambda::Permission",
+          "Properties": {
+            "FunctionName": {
+              "Fn::GetAtt": [
+                "GetCampaignLambdaFunction",
+                "Arn"
+              ]
+            },
+            "Action": "lambda:InvokeFunction",
+            "Principal": "apigateway.amazonaws.com",
+            "SourceArn": {
+              "Fn::Join": [
+                "",
+                [
+                  "arn:",
+                  {
+                    "Ref": "AWS::Partition"
+                  },
+                  ":execute-api:",
+                  {
+                    "Ref": "AWS::Region"
+                  },
+                  ":",
+                  {
+                    "Ref": "AWS::AccountId"
+                  },
+                  ":",
+                  {
+                    "Ref": "HttpApi"
+                  },
+                  "/*"
+                ]
+              ]
+            }
+          }
+        },
+        "HttpApiIntegrationGetCampaign": {
+          "Type": "AWS::ApiGatewayV2::Integration",
+          "Properties": {
+            "ApiId": {
+              "Ref": "HttpApi"
+            },
+            "IntegrationType": "AWS_PROXY",
+            "IntegrationUri": {
+              "Fn::GetAtt": [
+                "GetCampaignLambdaFunction",
+                "Arn"
+              ]
+            },
+            "PayloadFormatVersion": "2.0",
+            "TimeoutInMillis": 30000
+          }
+        },
+        "HttpApiRouteGetCampaignsIdVar": {
+          "Type": "AWS::ApiGatewayV2::Route",
+          "Properties": {
+            "ApiId": {
+              "Ref": "HttpApi"
+            },
+            "RouteKey": "GET /campaigns/{id}",
+            "Target": {
+              "Fn::Join": [
+                "/",
+                [
+                  "integrations",
+                  {
+                    "Ref": "HttpApiIntegrationGetCampaign"
+                  }
+                ]
+              ]
+            }
+          },
+          "DependsOn": "HttpApiIntegrationGetCampaign"
+        },
+        "UpdateCampaignLambdaPermissionHttpApi": {
+          "Type": "AWS::Lambda::Permission",
+          "Properties": {
+            "FunctionName": {
+              "Fn::GetAtt": [
+                "UpdateCampaignLambdaFunction",
+                "Arn"
+              ]
+            },
+            "Action": "lambda:InvokeFunction",
+            "Principal": "apigateway.amazonaws.com",
+            "SourceArn": {
+              "Fn::Join": [
+                "",
+                [
+                  "arn:",
+                  {
+                    "Ref": "AWS::Partition"
+                  },
+                  ":execute-api:",
+                  {
+                    "Ref": "AWS::Region"
+                  },
+                  ":",
+                  {
+                    "Ref": "AWS::AccountId"
+                  },
+                  ":",
+                  {
+                    "Ref": "HttpApi"
+                  },
+                  "/*"
+                ]
+              ]
+            }
+          }
+        },
+        "HttpApiIntegrationUpdateCampaign": {
+          "Type": "AWS::ApiGatewayV2::Integration",
+          "Properties": {
+            "ApiId": {
+              "Ref": "HttpApi"
+            },
+            "IntegrationType": "AWS_PROXY",
+            "IntegrationUri": {
+              "Fn::GetAtt": [
+                "UpdateCampaignLambdaFunction",
+                "Arn"
+              ]
+            },
+            "PayloadFormatVersion": "2.0",
+            "TimeoutInMillis": 30000
+          }
+        },
+        "HttpApiRoutePutCampaignsIdVar": {
+          "Type": "AWS::ApiGatewayV2::Route",
+          "Properties": {
+            "ApiId": {
+              "Ref": "HttpApi"
+            },
+            "RouteKey": "PUT /campaigns/{id}",
+            "Target": {
+              "Fn::Join": [
+                "/",
+                [
+                  "integrations",
+                  {
+                    "Ref": "HttpApiIntegrationUpdateCampaign"
+                  }
+                ]
+              ]
+            }
+          },
+          "DependsOn": "HttpApiIntegrationUpdateCampaign"
+        },
+        "DeleteCampaignLambdaPermissionHttpApi": {
+          "Type": "AWS::Lambda::Permission",
+          "Properties": {
+            "FunctionName": {
+              "Fn::GetAtt": [
+                "DeleteCampaignLambdaFunction",
+                "Arn"
+              ]
+            },
+            "Action": "lambda:InvokeFunction",
+            "Principal": "apigateway.amazonaws.com",
+            "SourceArn": {
+              "Fn::Join": [
+                "",
+                [
+                  "arn:",
+                  {
+                    "Ref": "AWS::Partition"
+                  },
+                  ":execute-api:",
+                  {
+                    "Ref": "AWS::Region"
+                  },
+                  ":",
+                  {
+                    "Ref": "AWS::AccountId"
+                  },
+                  ":",
+                  {
+                    "Ref": "HttpApi"
+                  },
+                  "/*"
+                ]
+              ]
+            }
+          }
+        },
+        "HttpApiIntegrationDeleteCampaign": {
+          "Type": "AWS::ApiGatewayV2::Integration",
+          "Properties": {
+            "ApiId": {
+              "Ref": "HttpApi"
+            },
+            "IntegrationType": "AWS_PROXY",
+            "IntegrationUri": {
+              "Fn::GetAtt": [
+                "DeleteCampaignLambdaFunction",
+                "Arn"
+              ]
+            },
+            "PayloadFormatVersion": "2.0",
+            "TimeoutInMillis": 30000
+          }
+        },
+        "HttpApiRouteDeleteCampaignsIdVar": {
+          "Type": "AWS::ApiGatewayV2::Route",
+          "Properties": {
+            "ApiId": {
+              "Ref": "HttpApi"
+            },
+            "RouteKey": "DELETE /campaigns/{id}",
+            "Target": {
+              "Fn::Join": [
+                "/",
+                [
+                  "integrations",
+                  {
+                    "Ref": "HttpApiIntegrationDeleteCampaign"
+                  }
+                ]
+              ]
+            }
+          },
+          "DependsOn": "HttpApiIntegrationDeleteCampaign"
+        },
+        "CampaignsTable": {
+          "Type": "AWS::DynamoDB::Table",
+          "Properties": {
+            "TableName": "CampaignsTable",
+            "BillingMode": "PAY_PER_REQUEST",
+            "AttributeDefinitions": [
+              {
+                "AttributeName": "campaignId",
+                "AttributeType": "S"
+              }
+            ],
+            "KeySchema": [
+              {
+                "AttributeName": "campaignId",
+                "KeyType": "HASH"
+              }
+            ]
+          }
+        }
+      },
+      "Outputs": {
+        "ServerlessDeploymentBucketName": {
+          "Value": "serverless-framework-deployments-sa-east-1-45d454b9-bc24",
+          "Export": {
+            "Name": "sls-campaign-manager-pro-dev-ServerlessDeploymentBucketName"
+          }
+        },
+        "CreateCampaignLambdaFunctionQualifiedArn": {
+          "Description": "Current Lambda function version",
+          "Value": {
+            "Ref": "CreateCampaignLambdaVersionvLw4Q5hwQMa881VlED131hgl2CZtRvRSw0Mpw8EK4"
+          },
+          "Export": {
+            "Name": "sls-campaign-manager-pro-dev-CreateCampaignLambdaFunctionQualifiedArn"
+          }
+        },
+        "ListCampaignsLambdaFunctionQualifiedArn": {
+          "Description": "Current Lambda function version",
+          "Value": {
+            "Ref": "ListCampaignsLambdaVersionLhBP1oTShzHmsaKgwh1GpxaR5e2cOnbueo2OhUtuAUQ"
+          },
+          "Export": {
+            "Name": "sls-campaign-manager-pro-dev-ListCampaignsLambdaFunctionQualifiedArn"
+          }
+        },
+        "GetCampaignLambdaFunctionQualifiedArn": {
+          "Description": "Current Lambda function version",
+          "Value": {
+            "Ref": "GetCampaignLambdaVersion4baJbyl1wX2rvuk6IEEzaPmVwhJzGUi5lguzMh01WMU"
+          },
+          "Export": {
+            "Name": "sls-campaign-manager-pro-dev-GetCampaignLambdaFunctionQualifiedArn"
+          }
+        },
+        "UpdateCampaignLambdaFunctionQualifiedArn": {
+          "Description": "Current Lambda function version",
+          "Value": {
+            "Ref": "UpdateCampaignLambdaVersionUUM7wjlOxrfvPfiRY2JwXOcMCs1cXJK0tOpbI4B4rw"
+          },
+          "Export": {
+            "Name": "sls-campaign-manager-pro-dev-UpdateCampaignLambdaFunctionQualifiedArn"
+          }
+        },
+        "DeleteCampaignLambdaFunctionQualifiedArn": {
+          "Description": "Current Lambda function version",
+          "Value": {
+            "Ref": "DeleteCampaignLambdaVersionRaHhjHXiyaKfHU2dCu4cvElin9LuoaIx7IH0DSnTY"
+          },
+          "Export": {
+            "Name": "sls-campaign-manager-pro-dev-DeleteCampaignLambdaFunctionQualifiedArn"
+          }
+        },
+        "HttpApiId": {
+          "Description": "Id of the HTTP API",
+          "Value": {
+            "Ref": "HttpApi"
+          },
+          "Export": {
+            "Name": "sls-campaign-manager-pro-dev-HttpApiId"
+          }
+        },
+        "HttpApiUrl": {
+          "Description": "URL of the HTTP API",
+          "Value": {
+            "Fn::Join": [
+              "",
+              [
+                "https://",
+                {
+                  "Ref": "HttpApi"
+                },
+                ".execute-api.",
+                {
+                  "Ref": "AWS::Region"
+                },
+                ".",
+                {
+                  "Ref": "AWS::URLSuffix"
+                }
+              ]
+            ]
+          },
+          "Export": {
+            "Name": "sls-campaign-manager-pro-dev-HttpApiUrl"
+          }
+        }
+      }
+    }
+  }
+}

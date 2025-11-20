@@ -1,0 +1,88 @@
+service: campaign-manager-pro
+
+frameworkVersion: "4"
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: sa-east-1
+  stage: dev
+  environment:
+    CAMPAIGNS_TABLE: CampaignsTable
+
+  httpApi:
+    cors:
+      allowOrigins:
+        - "http://localhost:5173"
+        - "*"
+      allowMethods:
+        - GET
+        - POST
+        - PUT
+        - DELETE
+        - OPTIONS
+      allowHeaders:
+        - Content-Type
+        - Authorization
+
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - dynamodb:PutItem
+            - dynamodb:GetItem
+            - dynamodb:UpdateItem
+            - dynamodb:DeleteItem
+            - dynamodb:Scan
+          Resource: arn:aws:dynamodb:sa-east-1:*:table/CampaignsTable
+
+functions:
+  createCampaign:
+    handler: src/handlers/campaigns.createCampaign
+    events:
+      - httpApi:
+          method: POST
+          path: /campaigns
+
+  listCampaigns:
+    handler: src/handlers/campaigns.listCampaigns
+    events:
+      - httpApi:
+          method: GET
+          path: /campaigns
+
+  getCampaign:
+    handler: src/handlers/campaigns.getCampaign
+    events:
+      - httpApi:
+          method: GET
+          path: /campaigns/{id}
+
+  updateCampaign:
+    handler: src/handlers/campaigns.updateCampaign
+    events:
+      - httpApi:
+          method: PUT
+          path: /campaigns/{id}
+
+  deleteCampaign:
+    handler: src/handlers/campaigns.deleteCampaign
+    events:
+      - httpApi:
+          method: DELETE
+          path: /campaigns/{id}
+
+resources:
+  Resources:
+    CampaignsTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: CampaignsTable
+        BillingMode: PAY_PER_REQUEST
+        AttributeDefinitions:
+          - AttributeName: campaignId
+            AttributeType: S
+        KeySchema:
+          - AttributeName: campaignId
+            KeyType: HASH
